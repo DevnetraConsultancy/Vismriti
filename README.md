@@ -189,7 +189,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow, and [SECURITY.md](SECUR
 
 <table>
   <tr>
-    <td width="170" align="center" valign="middle">
+    <td width="270" align="center" valign="middle">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/brand/devnetra-main-white.svg">
         <img src="docs/brand/devnetra-main-black.svg" alt="Devnetra Consultancy" width="240">
@@ -230,29 +230,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow, and [SECURITY.md](SECUR
 </tr>
 <tr><th colspan="3" align="left"><br>Learning and Exams</th></tr>
 <tr>
-<td width="64" align="center"><a href="https://devnetra-study.pages.dev/geography/"><img src="docs/logos/geoonline.png" width="36" height="36" alt="GeoOnline logo"></a></td>
-<td width="190"><a href="https://devnetra-study.pages.dev/geography/"><b>GeoOnline</b></a></td>
-<td width="584">A map atlas and quiz for UPSC</td>
-</tr>
-<tr>
-<td width="64" align="center"><a href="https://devnetra-study.pages.dev/polity"><img src="docs/logos/polity.png" width="36" height="36" alt="Polity Master logo"></a></td>
-<td width="190"><a href="https://devnetra-study.pages.dev/polity"><b>Polity&nbsp;Master</b></a></td>
-<td width="584">The whole Indian Polity syllabus, in Bengali</td>
-</tr>
-<tr>
-<td width="64" align="center"><a href="https://devnetra-study.pages.dev/math"><img src="docs/logos/math.png" width="36" height="36" alt="Math Champion logo"></a></td>
-<td width="190"><a href="https://devnetra-study.pages.dev/math"><b>Math&nbsp;Champion</b></a></td>
-<td width="584">Quantitative aptitude for SSC, with every step shown</td>
-</tr>
-<tr>
-<td width="64" align="center"><a href="https://devnetra-study.pages.dev/reasoning"><img src="docs/logos/reasoning.png" width="36" height="36" alt="Reasoning Master logo"></a></td>
-<td width="190"><a href="https://devnetra-study.pages.dev/reasoning"><b>Reasoning&nbsp;Master</b></a></td>
-<td width="584">Verbal and non-verbal reasoning, in Bengali</td>
-</tr>
-<tr>
-<td width="64" align="center"><a href="https://devnetra-study.pages.dev/static-gk"><img src="docs/logos/sgk.png" width="36" height="36" alt="Static GK logo"></a></td>
-<td width="190"><a href="https://devnetra-study.pages.dev/static-gk"><b>Static&nbsp;GK</b></a></td>
-<td width="584">Static GK to learn, revise and quiz, in Bengali</td>
+<td width="64" align="center"><a href="https://devnetra-study.pages.dev/"><img src="docs/logos/sentinel.png" width="36" height="36" alt="Sentinel logo"></a></td>
+<td width="190"><a href="https://devnetra-study.pages.dev/"><b>Sentinel</b></a></td>
+<td width="584">Geography, polity, maths, reasoning and static GK in one app</td>
 </tr>
 <tr>
 <td width="64" align="center"><a href="https://neeline.vercel.app"><img src="docs/logos/neeline.png" width="36" height="36" alt="NeeLine logo"></a></td>
