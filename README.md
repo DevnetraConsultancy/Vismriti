@@ -15,17 +15,17 @@
 [![Release](https://img.shields.io/github/v/release/DevnetraConsultancy/Vismriti?style=flat-square&color=000&labelColor=555&label=release)](https://github.com/DevnetraConsultancy/Vismriti/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-000?style=flat-square)](LICENSE.txt)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-000?style=flat-square&logo=googlechrome&logoColor=white)](manifest.json)
-[![Chrome 111+](https://img.shields.io/badge/Chrome-111%2B-000?style=flat-square)](#install)
-[![Zero dependencies](https://img.shields.io/badge/dependencies-0-000?style=flat-square)](#for-developers)
-[![No tracking](https://img.shields.io/badge/tracking-none-000?style=flat-square)](#privacy)
+[![Chrome 111+](https://img.shields.io/badge/Chrome-111%2B-000?style=flat-square)](#-install)
+[![Zero dependencies](https://img.shields.io/badge/dependencies-0-000?style=flat-square)](#-for-developers)
+[![No tracking](https://img.shields.io/badge/tracking-none-000?style=flat-square)](#-privacy)
 [![Stars](https://img.shields.io/github/stars/DevnetraConsultancy/Vismriti?style=flat-square&color=000)](https://github.com/DevnetraConsultancy/Vismriti/stargazers)
 
 [**Download**](https://github.com/DevnetraConsultancy/Vismriti/releases/latest) &nbsp;·&nbsp;
-[Three Buttons](#three-buttons) &nbsp;·&nbsp;
-[Gallery](#gallery) &nbsp;·&nbsp;
-[Install](#install) &nbsp;·&nbsp;
-[Privacy](#privacy) &nbsp;·&nbsp;
-[FAQ](#faq) &nbsp;·&nbsp;
+[Three Buttons](#-three-buttons) &nbsp;·&nbsp;
+[Gallery](#-gallery) &nbsp;·&nbsp;
+[Install](#-install) &nbsp;·&nbsp;
+[Privacy](#-privacy) &nbsp;·&nbsp;
+[FAQ](#-faq) &nbsp;·&nbsp;
 [Changelog](CHANGELOG.md)
 
 <br>
@@ -59,7 +59,7 @@ No account, no tracking. All the work happens on your computer.
 </tr>
 </table>
 
-## Three Buttons
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/mouse-pointer-click.svg"><img src="docs/icons/light/mouse-pointer-click.svg" width="20" height="20" align="absmiddle" alt=""></picture> Three Buttons
 
 | | Button | What it deletes | Signed out? |
 | --- | --- | --- | --- |
@@ -69,13 +69,13 @@ No account, no tracking. All the work happens on your computer.
 
 > **Example:** a site shows an old version of a page. Press **Whole Site** and it loads the new one, and you stay signed in.
 
-## Before and After
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/columns-2.svg"><img src="docs/icons/light/columns-2.svg" width="20" height="20" align="absmiddle" alt=""></picture> Before and After
 
 <img src="docs/showcase/clean.jpg" alt="A demo shop before: Welcome back, Asha, cart 3. After: Welcome to Northwind, cart 0, Sign in" width="100%">
 
 <p align="center"><sub>The same page of a demo shop, before and after <b>I Never Visited This Site</b></sub></p>
 
-## Gallery
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/images.svg"><img src="docs/icons/light/images.svg" width="20" height="20" align="absmiddle" alt=""></picture> Gallery
 
 <table>
 <tr>
@@ -88,7 +88,7 @@ No account, no tracking. All the work happens on your computer.
 </tr>
 </table>
 
-## What It Erases
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/eraser.svg"><img src="docs/icons/light/eraser.svg" width="20" height="20" align="absmiddle" alt=""></picture> What It Erases
 
 | | Trace | |
 | --- | --- | --- |
@@ -98,14 +98,14 @@ No account, no tracking. All the work happens on your computer.
 | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/history.svg"><img src="docs/icons/light/history.svg" width="20" height="20" align="absmiddle" alt=""></picture> | **History** | Every visit to the site |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/download.svg"><img src="docs/icons/light/download.svg" width="20" height="20" align="absmiddle" alt=""></picture> | **Download list** | The entries only. Your files stay |
 
-### What stays
+### <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/lock.svg"><img src="docs/icons/light/lock.svg" width="20" height="20" align="absmiddle" alt=""></picture> What Stays
 
 - What the website keeps on its own servers, and your internet provider's records.
 - Saved passwords, and copies on your other devices through Chrome Sync.
 - Cookies of separate services the site used, such as a Google login, so you are not signed out everywhere.
 - The page you reopen is a new visit, so it appears once in history. The tab's Back button also remembers until you close the tab.
 
-## Install
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/download.svg"><img src="docs/icons/light/download.svg" width="20" height="20" align="absmiddle" alt=""></picture> Install
 
 1. Download **`Vismriti-v1.2.1.zip`** from the [latest release](https://github.com/DevnetraConsultancy/Vismriti/releases/latest) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
@@ -115,7 +115,7 @@ No account, no tracking. All the work happens on your computer.
 > [!TIP]
 > Keep the folder where it is after loading: Chrome runs the extension from it. Vismriti does not run in Incognito, which forgets by itself.
 
-### Verify your download
+### <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/badge-check.svg"><img src="docs/icons/light/badge-check.svg" width="20" height="20" align="absmiddle" alt=""></picture> Verify Your Download
 
 | File | SHA-256 |
 | --- | --- |
@@ -125,7 +125,7 @@ No account, no tracking. All the work happens on your computer.
 Get-FileHash .\Vismriti-v1.2.1.zip
 ```
 
-## Privacy
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/shield-check.svg"><img src="docs/icons/light/shield-check.svg" width="20" height="20" align="absmiddle" alt=""></picture> Privacy
 
 Vismriti sends nothing anywhere, and does nothing until you press a button. It needs wide permissions, because it has to find and delete the traces of whichever site you choose:
 
@@ -138,7 +138,7 @@ Vismriti sends nothing anywhere, and does nothing until you press a button. It n
 
 Full details in the [privacy policy](privacy-policy.html).
 
-## FAQ
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/circle-question-mark.svg"><img src="docs/icons/light/circle-question-mark.svg" width="20" height="20" align="absmiddle" alt=""></picture> FAQ
 
 <details>
 <summary><b>Will I be signed out?</b></summary>
@@ -165,7 +165,7 @@ Full details in the [privacy policy](privacy-policy.html).
 <br>It works on websites only, not on Chrome's own pages or on files from your computer.
 </details>
 
-## For Developers
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/code.svg"><img src="docs/icons/light/code.svg" width="20" height="20" align="absmiddle" alt=""></picture> For Developers
 
 No build step and no dependencies: plain HTML, CSS and JavaScript.
 
@@ -186,7 +186,7 @@ npm run package     # folder and zip in dist/
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow, and [SECURITY.md](SECURITY.md) to report a vulnerability.
 
-## About
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/building-2.svg"><img src="docs/icons/light/building-2.svg" width="20" height="20" align="absmiddle" alt=""></picture> About
 
 <table>
   <tr>
@@ -198,13 +198,12 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow, and [SECURITY.md](SECUR
     </td>
     <td valign="middle">
       <strong>Devnetra Consultancy</strong> designs and builds thoughtful, privacy-first software.<br>
-      Vismriti answers a simple question: why should a website remember you when you do not want it to?<br><br>
-      <a href="https://devnetra.in/connect?product=Vismriti"><img src="docs/connect.svg" alt="Connect With Us" height="52"></a>
+      Vismriti answers a simple question: why should a website remember you when you do not want it to?
     </td>
   </tr>
 </table>
 
-### More from Devnetra
+### <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/layout-grid.svg"><img src="docs/icons/light/layout-grid.svg" width="20" height="20" align="absmiddle" alt=""></picture> More from Devnetra
 
 <table>
 <tr><th colspan="3" align="left"><br>Web Apps</th></tr>
@@ -264,6 +263,10 @@ See them all at [devnetra.in/products](https://devnetra.in/products).
 <br>
 
 If Vismriti helps you, star the repository and tell a friend who still clears everything to fix one site.
+
+<a href="https://devnetra.in/connect?product=Vismriti"><img src="docs/connect.svg" alt="Connect with Us" height="52"></a>
+
+<br><br>
 
 <sub>Released under the <a href="LICENSE.txt">MIT License</a> · © 2026 Devnetra Consultancy · Icons by <a href="https://lucide.dev">Lucide</a>, under the <a href="docs/icons/LICENSE.txt">ISC License</a> · Site endings from the <a href="https://publicsuffix.org">Public Suffix List</a>, under the <a href="https://mozilla.org/MPL/2.0/">MPL 2.0</a></sub>
 

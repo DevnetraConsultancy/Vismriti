@@ -15,7 +15,7 @@ async function init() {
 
   [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab || !isCleanableUrl(tab.url)) {
-    $('site').textContent = 'Not Supported On This Page';
+    $('site').textContent = 'Not Supported on This Page';
     show('main', false);
     return;
   }

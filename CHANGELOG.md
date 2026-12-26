@@ -4,7 +4,7 @@ All notable changes to Vismriti. Dates are in YYYY-MM-DD.
 
 ## 1.2.4 — 2026-12-27
 
-- Every word in the menu now starts with a capital letter.
+- Words in the menu now start with a capital letter, except small ones such as "of" and "on".
 
 ## 1.2.1 — 2026-12-26
 

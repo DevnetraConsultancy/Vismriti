@@ -18,7 +18,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
 let busy = false; // one job at a time
 
 async function run(msg) {
-  if (!msg || !isCleanableUrl(msg.url)) throw new Error('Not Supported On This Page.');
+  if (!msg || !isCleanableUrl(msg.url)) throw new Error('Not Supported on This Page.');
   if (busy) throw new Error('Please Wait, Still Working.');
   busy = true;
   try {
