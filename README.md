@@ -107,7 +107,7 @@ No account, no tracking. All the work happens on your computer.
 
 ## Install
 
-1. Download **`Vismriti-v1.2.1.zip`** from the [latest release](https://github.com/DevnetraConsultancy/Vismriti/releases/latest) and unzip it.
+1. Download **`Vismriti-v1.2.0.zip`** from the [latest release](https://github.com/DevnetraConsultancy/Vismriti/releases/latest) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and choose the unzipped `Vismriti` folder, the one with `manifest.json` in it.
 4. Pin **Vi** to the toolbar, open any website and click it.
@@ -119,10 +119,10 @@ No account, no tracking. All the work happens on your computer.
 
 | File | SHA-256 |
 | --- | --- |
-| `Vismriti-v1.2.1.zip` | `8be015847fefc753fb216529b557d3343f04d6f582d97ec7a9ec525e661bdd63` |
+| `Vismriti-v1.2.0.zip` | `8bab3b306a83d314b78e7301b104bbc4746131cbd840045e446046949a64bc95` |
 
 ```powershell
-Get-FileHash .\Vismriti-v1.2.1.zip
+Get-FileHash .\Vismriti-v1.2.0.zip
 ```
 
 ## Privacy
