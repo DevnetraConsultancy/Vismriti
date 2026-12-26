@@ -63,24 +63,24 @@ No account, no tracking. All the work happens on your computer.
 
 | | Button | What it deletes | Signed out? |
 | --- | --- | --- | --- |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/rotate-cw.svg"><img src="docs/icons/light/rotate-cw.svg" width="20" height="20" align="absmiddle" alt=""></picture> | **This page** | The cache of this address, then reloads | No |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/globe.svg"><img src="docs/icons/light/globe.svg" width="20" height="20" align="absmiddle" alt=""></picture> | **Whole site** | The cache of the site and its sub-sites, then reloads | No |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/trash-2.svg"><img src="docs/icons/light/trash-2.svg" width="20" height="20" align="absmiddle" alt=""></picture> | **I never visited this site** | Cookies, site data, cache, history and download-list entries. Its open tabs then reload as a first visit | Yes |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/rotate-cw.svg"><img src="docs/icons/light/rotate-cw.svg" width="20" height="20" align="absmiddle" alt=""></picture> | **This Page** | The cache of this address, then reloads | No |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/globe.svg"><img src="docs/icons/light/globe.svg" width="20" height="20" align="absmiddle" alt=""></picture> | **Whole Site** | The cache of the site and its sub-sites, then reloads | No |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/trash-2.svg"><img src="docs/icons/light/trash-2.svg" width="20" height="20" align="absmiddle" alt=""></picture> | **I Never Visited This Site** | Cookies, site data, cache, history and download-list entries. Its open tabs then reload as a first visit | Yes |
 
-> **Example:** a site shows an old version of a page. Press **Whole site** and it loads the new one, and you stay signed in.
+> **Example:** a site shows an old version of a page. Press **Whole Site** and it loads the new one, and you stay signed in.
 
 ## Before and After
 
 <img src="docs/showcase/clean.jpg" alt="A demo shop before: Welcome back, Asha, cart 3. After: Welcome to Northwind, cart 0, Sign in" width="100%">
 
-<p align="center"><sub>The same page of a demo shop, before and after <b>I never visited this site</b></sub></p>
+<p align="center"><sub>The same page of a demo shop, before and after <b>I Never Visited This Site</b></sub></p>
 
 ## Gallery
 
 <table>
 <tr>
-<td width="50%"><img src="docs/showcase/popup.jpg" alt="The menu with three buttons"><p align="center"><sub><b>Menu</b> · the site, and three buttons</sub></p></td>
-<td width="50%"><img src="docs/showcase/cache.jpg" alt="The menu after clearing a cache"><p align="center"><sub><b>Cache cleared</b> · you stay signed in</sub></p></td>
+<td width="50%"><img src="docs/showcase/tip.jpg" alt="The mouse over a button, and a note that says exactly what it deletes"><p align="center"><sub><b>Hover</b> · each button says what it does</sub></p></td>
+<td width="50%"><img src="docs/showcase/cache.jpg" alt="The menu after clearing a cache"><p align="center"><sub><b>Cache Cleared</b> · you stay signed in</sub></p></td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/showcase/confirm.jpg" alt="A question before erasing, with Cancel and Erase"><p align="center"><sub><b>Asks first</b> · erasing cannot be undone</sub></p></td>
@@ -142,7 +142,7 @@ Full details in the [privacy policy](privacy-policy.html).
 
 <details>
 <summary><b>Will I be signed out?</b></summary>
-<br>Only by <b>I never visited this site</b>, and only from that site. The two cache buttons keep you signed in.
+<br>Only by <b>I Never Visited This Site</b>, and only from that site. The two cache buttons keep you signed in.
 </details>
 
 <details>
@@ -151,8 +151,8 @@ Full details in the [privacy policy](privacy-policy.html).
 </details>
 
 <details>
-<summary><b>What is the difference between This page and Whole site?</b></summary>
-<br>On <code>mail.example.com</code>, <b>This page</b> clears only that address, because Chrome cannot clear a single page. <b>Whole site</b> clears <code>example.com</code> and the sub-sites it finds in your cookies, history and open tabs.
+<summary><b>What is the difference between This Page and Whole Site?</b></summary>
+<br>On <code>mail.example.com</code>, <b>This Page</b> clears only that address, because Chrome cannot clear a single page. <b>Whole Site</b> clears <code>example.com</code> and the sub-sites it finds in your cookies, history and open tabs.
 </details>
 
 <details>
