@@ -2,6 +2,11 @@
 
 All notable changes to Vismriti. Dates are in YYYY-MM-DD.
 
+## 1.2.1 — 2026-12-26
+
+- Fixed: on shared endings such as `nic.in` or `workers.dev`, erasing one site also erased every other site with that ending. Vismriti now uses the Public Suffix List to tell them apart.
+- Fixed: the pages that reopen after **I never visited this site** put the site back into the history.
+
 ## 1.2.0 — 2026-12-26
 
 - New name and logo: Cache Cleaner is now Vismriti.

@@ -1,6 +1,6 @@
 // Does the real cleaning. The popup only sends a request here.
 import {
-  isIpAddress, getSiteDomain, isPartOfSite, isCleanableUrl, originsForHosts, cookieUrl, siteUrlRegex
+  isIpAddress, isSharedEnding, getSiteDomain, isPartOfSite, isCleanableUrl, originsForHosts, cookieUrl, siteUrlRegex
 } from './domain.js';
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
@@ -103,6 +103,10 @@ async function forgetSite(url) {
   // 8. Open the same pages again, as a fresh first visit.
   for (const s of saved) await chrome.tabs.update(s.id, { url: s.url }).catch(() => {});
 
+  // 9. Opening them wrote the site into the history again, so take that out too.
+  await waitForPages(saved.map((s) => s.id));
+  await removeHistory(site);
+
   return {
     message: `${site} erased`,
     details: {
@@ -126,10 +130,21 @@ async function waitForBlank(ids) {
   await sleep(150);
 }
 
+// Waits (max 8 s) until the reopened pages have loaded, because Chrome adds a visit to the history as it loads.
+async function waitForPages(ids) {
+  const end = Date.now() + 8000;
+  while (ids.length && Date.now() < end) {
+    const tabs = await Promise.all(ids.map((id) => chrome.tabs.get(id).catch(() => null)));
+    if (tabs.every((t) => !t || (t.url !== 'about:blank' && !t.pendingUrl && t.status === 'complete'))) break;
+    await sleep(100);
+  }
+  if (ids.length) await sleep(300);
+}
+
 // All addresses (host + port) of a site, from cookies, history and open tabs.
 async function collectHosts(site, extra) {
   const hosts = new Set([site, ...extra.map((h) => h.toLowerCase())]);
-  if (!isIpAddress(site) && site.includes('.')) hosts.add('www.' + site); // no "www." for IPs or localhost
+  if (!isIpAddress(site) && site.includes('.') && !isSharedEnding(site)) hosts.add('www.' + site); // no "www." for IPs or localhost
   const addUrl = (u) => {
     try {
       const x = new URL(u);

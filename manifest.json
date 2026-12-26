@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "minimum_chrome_version": "111",
   "name": "Vismriti",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Clear a site's cache, or erase every trace of it.",
   "permissions": [
     "browsingData",

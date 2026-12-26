@@ -107,7 +107,7 @@ No account, no tracking. All the work happens on your computer.
 
 ## Install
 
-1. Download **`Vismriti-v1.2.0.zip`** from the [latest release](https://github.com/DevnetraConsultancy/Vismriti/releases/latest) and unzip it.
+1. Download **`Vismriti-v1.2.1.zip`** from the [latest release](https://github.com/DevnetraConsultancy/Vismriti/releases/latest) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and choose the unzipped `Vismriti` folder, the one with `manifest.json` in it.
 4. Pin **Vi** to the toolbar, open any website and click it.
@@ -119,10 +119,10 @@ No account, no tracking. All the work happens on your computer.
 
 | File | SHA-256 |
 | --- | --- |
-| `Vismriti-v1.2.0.zip` | `8bab3b306a83d314b78e7301b104bbc4746131cbd840045e446046949a64bc95` |
+| `Vismriti-v1.2.1.zip` | `8be015847fefc753fb216529b557d3343f04d6f582d97ec7a9ec525e661bdd63` |
 
 ```powershell
-Get-FileHash .\Vismriti-v1.2.0.zip
+Get-FileHash .\Vismriti-v1.2.1.zip
 ```
 
 ## Privacy
@@ -173,9 +173,10 @@ No build step and no dependencies: plain HTML, CSS and JavaScript.
 manifest.json     Manifest V3
 background.js     Does the cleaning
 domain.js         Works out which addresses belong to a site
+suffixes.js       Endings shared by different owners, such as co.uk
 popup.*           Toolbar menu
 tests/run.cjs     End-to-end tests in Chrome (needs Playwright)
-tools/            Icons and packaging
+tools/            Icons, endings and packaging
 ```
 
 ```sh
@@ -260,6 +261,6 @@ See them all at [devnetra.vercel.app](https://devnetra.vercel.app).
 
 If Vismriti helps you, star the repository and tell a friend who still clears everything to fix one site.
 
-<sub>Released under the <a href="LICENSE.txt">MIT License</a> · © 2026 Devnetra Consultancy · Icons by <a href="https://lucide.dev">Lucide</a>, under the <a href="docs/icons/LICENSE.txt">ISC License</a></sub>
+<sub>Released under the <a href="LICENSE.txt">MIT License</a> · © 2026 Devnetra Consultancy · Icons by <a href="https://lucide.dev">Lucide</a>, under the <a href="docs/icons/LICENSE.txt">ISC License</a> · Site endings from the <a href="https://publicsuffix.org">Public Suffix List</a>, under the <a href="https://mozilla.org/MPL/2.0/">MPL 2.0</a></sub>
 
 </div>

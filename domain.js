@@ -1,20 +1,24 @@
 // Small helpers to work out "which site is this?".
 // Example: "mail.google.com" -> site "google.com".
 
-// Country endings that have two parts (like "co.uk" or "com.bd").
-// This is a short list, not the full public list. Unknown cases fall back to the last two parts.
-const TWO_PART_ENDINGS = new Set([
-  'co.uk', 'org.uk', 'ac.uk', 'gov.uk', 'me.uk', 'net.uk', 'ltd.uk', 'plc.uk',
-  'com.bd', 'net.bd', 'org.bd', 'gov.bd', 'edu.bd', 'ac.bd',
-  'co.in', 'net.in', 'org.in', 'gov.in', 'ac.in', 'edu.in', 'firm.in', 'gen.in', 'ind.in',
-  'com.au', 'net.au', 'org.au', 'edu.au', 'gov.au',
-  'co.nz', 'org.nz', 'co.za', 'org.za', 'co.jp', 'ne.jp', 'or.jp', 'ac.jp',
-  'co.kr', 'or.kr', 'com.br', 'net.br', 'org.br', 'com.cn', 'net.cn', 'org.cn',
-  'com.sg', 'com.my', 'com.pk', 'com.np', 'com.lk', 'com.mx', 'com.tr', 'com.hk',
-  'com.tw', 'com.sa', 'com.eg', 'com.ng', 'com.ar', 'com.co', 'com.ph', 'com.vn',
-  'co.id', 'co.th', 'co.il', 'com.ua', 'github.io', 'gitlab.io', 'blogspot.com',
-  'herokuapp.com', 'vercel.app', 'netlify.app', 'pages.dev', 'web.app', 'firebaseapp.com'
-]);
+import SUFFIXES from './suffixes.js';
+
+const ENDINGS = new Set(SUFFIXES.split(' '));
+
+// How many parts the ending of a hostname has: "com" is 1, "co.uk" and "workers.dev" are 2.
+function endingLength(parts) {
+  for (let i = 0; i < parts.length; i++) {
+    const name = parts.slice(i).join('.');
+    if (ENDINGS.has('!' + name)) return parts.length - i - 1;
+    if (ENDINGS.has(name) || ENDINGS.has('*.' + parts.slice(i + 1).join('.'))) return parts.length - i;
+  }
+  return 1;
+}
+
+// true for a name that is itself an ending, such as "github.io". Its sub-parts belong to other people.
+export function isSharedEnding(host) {
+  return host.includes('.') && !isIpAddress(host) && endingLength(host.split('.')) >= host.split('.').length;
+}
 
 export function isIpAddress(host) {
   return /^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.includes(':') || host.startsWith('[');
@@ -25,10 +29,7 @@ export function getSiteDomain(hostname) {
   const host = String(hostname || '').toLowerCase().replace(/\.$/, '');
   if (!host || isIpAddress(host) || !host.includes('.')) return host; // localhost, IPs
   const parts = host.split('.');
-  if (parts.length <= 2) return host;
-  const lastTwo = parts.slice(-2).join('.');
-  if (TWO_PART_ENDINGS.has(lastTwo)) return parts.slice(-3).join('.');
-  return lastTwo;
+  return parts.slice(-(endingLength(parts) + 1)).join('.');
 }
 
 // true if "host" is the site itself or any sub-part of it (mail.google.com is part of google.com).
@@ -36,7 +37,7 @@ export function isPartOfSite(host, siteDomain) {
   const h = String(host || '').toLowerCase().replace(/^\./, '').replace(/\.$/, '');
   const d = String(siteDomain || '').toLowerCase();
   if (!h || !d) return false;
-  return h === d || h.endsWith('.' + d);
+  return h === d || (!isSharedEnding(d) && h.endsWith('.' + d));
 }
 
 // Only normal web pages can be cleaned (not chrome:// or file:// pages).
@@ -73,5 +74,5 @@ export function cookieUrl(cookie) {
 // Makes a safe text pattern for searching URLs of this site (used for download history).
 export function siteUrlRegex(siteDomain) {
   const esc = siteDomain.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return '^https?://([^/]*\\.)?' + esc + '(:\\d+)?(/|$)';
+  return '^https?://' + (isSharedEnding(siteDomain) ? '' : '([^/]*\\.)?') + esc + '(:\\d+)?(/|$)';
 }

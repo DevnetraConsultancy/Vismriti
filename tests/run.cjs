@@ -138,6 +138,28 @@ test('I never visited this site: erases every trace, and only of that site', asy
     assert.deepEqual([t.local, t.session, t.idb], [1, 1, 1]);
   }
   assert.equal((await history('stay.test')).length, 1);
+  assert.deepEqual((await history('gone.test')).filter((u) => /[/.]gone\.test/.test(u)), [], 'reopening the pages leaves no history');
+});
+
+test('Sites that only share an ending are left alone', async () => {
+  const { getSiteDomain, isPartOfSite } = await import('../domain.js');
+  for (const [host, site] of Object.entries({
+    'mail.google.com': 'google.com', 'a.shop.co.uk': 'shop.co.uk', 'app.me.workers.dev': 'me.workers.dev',
+    'x.lab.res.in': 'lab.res.in', 'me.github.io': 'me.github.io', 'github.io': 'github.io', 'localhost': 'localhost'
+  })) assert.equal(getSiteDomain(host), site);
+  assert.equal(isPartOfSite('me.github.io', 'github.io'), false);
+
+  const page = await visit('one.nic.in');
+  const other = await visit('two.nic.in');
+  for (const x of [page, other]) await x.evaluate(() => { document.cookie = 'login=yes; max-age=86400'; localStorage.setItem('name', 'value'); });
+  const p = await popup(page);
+  await p.locator('#forget').click();
+  assert.equal(await p.locator('#confirmSite').innerText(), 'one.nic.in');
+  await p.locator('#yes').click();
+  await reply(p, 'one.nic.in erased');
+  assert.equal((await traces(page)).cookie, '');
+  assert.deepEqual([(await traces(other)).cookie, (await traces(other)).local], ['login=yes', 1]);
+  assert.equal((await history('two.nic.in')).length, 1);
 });
 
 (async () => {
@@ -147,7 +169,7 @@ test('I never visited this site: erases every trace, and only of that site', asy
   // Uses the installed Chrome with an empty profile. CHANNEL=chromium or msedge picks another browser.
   ctx = await chromium.launchPersistentContext(profile, {
     channel: process.env.CHANNEL || 'chrome', headless: true, ignoreDefaultArgs: ['--disable-extensions'],
-    args: ['--enable-unsafe-extension-debugging', '--host-resolver-rules=MAP *.test 127.0.0.1']
+    args: ['--enable-unsafe-extension-debugging', '--host-resolver-rules=MAP *.test 127.0.0.1, MAP *.nic.in 127.0.0.1']
   });
   const cdp = await ctx.browser().newBrowserCDPSession();
   const started = ctx.waitForEvent('serviceworker', { timeout: 20000 });
