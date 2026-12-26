@@ -16,25 +16,25 @@
 </header>
 
 <main id="main">
-  <div class="label">Clear cache</div>
+  <div class="label">Clear Cache</div>
   <div class="row">
-    <button id="cachePage" class="btn">
-      <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>This page
+    <button id="cachePage" class="btn" data-tip="Clears The Cache Of This Address Only. You Stay Logged In." aria-description="Clears The Cache Of This Address Only. You Stay Logged In.">
+      <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>This Page
     </button>
-    <button id="cacheSite" class="btn">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>Whole site
+    <button id="cacheSite" class="btn" data-tip="Clears The Cache Of The Whole Site. You Stay Logged In." aria-description="Clears The Cache Of The Whole Site. You Stay Logged In.">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>Whole Site
     </button>
   </div>
-  <button id="forget" class="btn danger">
-    <svg viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>I never visited this site
+  <button id="forget" class="btn danger" data-tip="Deletes All Cookies, Cache, Site Data, History And Download List Entries Of This Site. You Will Be Logged Out." aria-description="Deletes All Cookies, Cache, Site Data, History And Download List Entries Of This Site. You Will Be Logged Out.">
+    <svg viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>I Never Visited This Site
   </button>
 </main>
 
 <section id="confirm" class="hidden">
-  <p>Erase all cookies, data and history of <b id="confirmSite"></b>?<br><span class="muted">You will be logged out. Can't be undone.</span></p>
+  <p>Erase All Cookies, Data And History Of <b id="confirmSite"></b>?<br><span class="muted">You Will Be Logged Out. Can't Be Undone.</span></p>
   <div class="row">
-    <button id="no" class="btn">Cancel</button>
-    <button id="yes" class="btn danger">Erase</button>
+    <button id="no" class="btn" data-tip="Goes Back. Nothing Is Deleted." aria-description="Goes Back. Nothing Is Deleted.">Cancel</button>
+    <button id="yes" class="btn danger" data-tip="Deletes Everything Of This Site Now." aria-description="Deletes Everything Of This Site Now.">Erase</button>
   </div>
 </section>
 

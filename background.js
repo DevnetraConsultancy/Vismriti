@@ -18,15 +18,15 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
 let busy = false; // one job at a time
 
 async function run(msg) {
-  if (!msg || !isCleanableUrl(msg.url)) throw new Error('Not supported on this page.');
-  if (busy) throw new Error('Please wait, still working.');
+  if (!msg || !isCleanableUrl(msg.url)) throw new Error('Not Supported On This Page.');
+  if (busy) throw new Error('Please Wait, Still Working.');
   busy = true;
   try {
     const url = new URL(msg.url);
     if (msg.action === 'cachePage') return await clearCachePage(url, msg.tabId);
     if (msg.action === 'cacheSite') return await clearCacheSite(url, msg.tabId);
     if (msg.action === 'forget') return await forgetSite(url);
-    throw new Error('Unknown action.');
+    throw new Error('Unknown Action.');
   } finally {
     busy = false;
   }
@@ -37,7 +37,7 @@ async function run(msg) {
 async function clearCachePage(url, tabId) {
   await chrome.browsingData.remove({ origins: [url.origin] }, { cache: true, cacheStorage: true });
   if (tabId != null) await chrome.tabs.reload(tabId, { bypassCache: true }).catch(() => {});
-  return { message: `Cache cleared: ${url.host}` };
+  return { message: `Cache Cleared: ${url.host}` };
 }
 
 // ---------- Cache: whole site ----------
@@ -47,10 +47,10 @@ async function clearCacheSite(url, tabId) {
   await chrome.browsingData.remove({ origins: originsForHosts(hosts) },
     { cache: true, cacheStorage: true, serviceWorkers: true });
   if (tabId != null) await chrome.tabs.reload(tabId, { bypassCache: true }).catch(() => {});
-  return { message: `Cache cleared: ${site}` };
+  return { message: `Cache Cleared: ${site}` };
 }
 
-// ---------- "I never visited this site" ----------
+// ---------- "I Never Visited This Site" ----------
 async function forgetSite(url) {
   const site = getSiteDomain(url.hostname);
 
@@ -108,7 +108,7 @@ async function forgetSite(url) {
   await removeHistory(site);
 
   return {
-    message: `${site} erased`,
+    message: `${site} Erased`,
     details: {
       site,
       cookiesRemoved: cookiesBefore.length,

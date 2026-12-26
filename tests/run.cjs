@@ -67,11 +67,11 @@ test('it refuses pages that are not websites', async () => {
   const page = await ctx.newPage();
   await page.goto('chrome://version');
   const p = await popup(page);
-  await p.getByText('Not supported on this page').waitFor();
+  await p.getByText('Not Supported On This Page').waitFor();
   assert.equal(await p.locator('#main').isVisible(), false);
 });
 
-test('This page: clears this address, reloads, keeps the login', async () => {
+test('This Page: clears this address, reloads, keeps the login', async () => {
   const page = await visit('one.cache.test');
   const other = await visit('two.cache.test');
   await leaveTraces(page);
@@ -81,7 +81,7 @@ test('This page: clears this address, reloads, keeps the login', async () => {
   const p = await popup(page);
   const loaded = page.waitForEvent('load');
   await p.locator('#cachePage').click();
-  await reply(p, 'Cache cleared: one.cache.test');
+  await reply(p, 'Cache Cleared: one.cache.test');
   await loaded;
   assert.equal(hits['one.cache.test/big.js'], 2, 'fetched again');
   assert.match((await traces(page)).cookie, /login=yes/);
@@ -91,18 +91,40 @@ test('This page: clears this address, reloads, keeps the login', async () => {
   assert.equal(hits['two.cache.test/big.js'], 1, 'the sub-site next to it is untouched');
 });
 
-test('Whole site: clears sub-sites too, keeps the login', async () => {
+test('Whole Site: clears sub-sites too, keeps the login', async () => {
   const page = await visit('site.test');
   const sub = await visit('sub.site.test');
   await leaveTraces(page);
   const p = await popup(page);
   await p.locator('#cacheSite').click();
-  await reply(p, 'Cache cleared: site.test');
+  await reply(p, 'Cache Cleared: site.test');
   // A tab that is already open keeps its own copy in memory until it is reloaded, so look from a new one.
   await sub.close();
   await visit('sub.site.test', '/again');
   assert.equal(hits['sub.site.test/big.js'], 2, 'the sub-site was cleared');
   assert.match((await traces(page)).cookie, /login=yes/);
+});
+
+test('Every button says what it does on hover', async () => {
+  const page = await visit('tips.test');
+  const p = await popup(page);
+  const tip = (id) => p.locator(id).evaluate((b) => { const s = getComputedStyle(b, '::after'); return [s.visibility, s.content]; });
+  const says = async (id, text) => {
+    assert.equal((await tip(id))[0], 'hidden');
+    await p.locator(id).hover();
+    await p.waitForTimeout(600);
+    const [visibility, content] = await tip(id);
+    assert.equal(visibility, 'visible');
+    assert.match(content, text);
+    await p.mouse.move(0, 0);
+    await p.waitForTimeout(200);
+  };
+  await says('#cachePage', /This Address Only/);
+  await says('#cacheSite', /Whole Site/);
+  await says('#forget', /Cookies, Cache, Site Data, History And Download List/);
+  await p.locator('#forget').click();
+  await says('#no', /Nothing Is Deleted/);
+  await says('#yes', /Deletes Everything/);
 });
 
 test('Cancel erases nothing', async () => {
@@ -115,7 +137,7 @@ test('Cancel erases nothing', async () => {
   assert.equal(await cookies('keep.test'), 2);
 });
 
-test('I never visited this site: erases every trace, and only of that site', async () => {
+test('I Never Visited This Site: erases every trace, and only of that site', async () => {
   const page = await visit('gone.test', '/a');
   const sub = await visit('shop.gone.test', '/b');
   const bystander = await visit('stay.test');
@@ -126,8 +148,8 @@ test('I never visited this site: erases every trace, and only of that site', asy
   await p.locator('#forget').click();
   assert.equal(await p.locator('#confirmSite').innerText(), 'gone.test');
   await p.locator('#yes').click();
-  const text = await reply(p, 'gone.test erased');
-  assert.match(text, /3 cookies · 2 history items/);
+  const text = await reply(p, 'gone.test Erased');
+  assert.match(text, /3 Cookies · 2 History Items/);
   await page.waitForURL(url('gone.test', '/a'));
   await sub.waitForURL(url('shop.gone.test', '/b'));
   for (const x of [page, sub]) assert.deepEqual(await traces(x), { cookie: '', local: 0, session: 0, idb: 0 });
@@ -156,7 +178,7 @@ test('Sites that only share an ending are left alone', async () => {
   await p.locator('#forget').click();
   assert.equal(await p.locator('#confirmSite').innerText(), 'one.nic.in');
   await p.locator('#yes').click();
-  await reply(p, 'one.nic.in erased');
+  await reply(p, 'one.nic.in Erased');
   assert.equal((await traces(page)).cookie, '');
   assert.deepEqual([(await traces(other)).cookie, (await traces(other)).local], ['login=yes', 1]);
   assert.equal((await history('two.nic.in')).length, 1);

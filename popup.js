@@ -15,7 +15,7 @@ async function init() {
 
   [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab || !isCleanableUrl(tab.url)) {
-    $('site').textContent = 'Not supported on this page';
+    $('site').textContent = 'Not Supported On This Page';
     show('main', false);
     return;
   }
@@ -47,7 +47,7 @@ async function send(action) {
 function showReply(res) {
   if (!res || !res.ok) return setResult((res && res.error) || 'Failed', true);
   const d = res.details;
-  setResult(d ? `${res.message}\n${d.cookiesRemoved} cookies · ${d.historyRemoved} history items` : res.message, false, true);
+  setResult(d ? `${res.message}\n${d.cookiesRemoved} Cookies · ${d.historyRemoved} History Items` : res.message, false, true);
 }
 
 function setResult(text, isError = false, isDone = false) {

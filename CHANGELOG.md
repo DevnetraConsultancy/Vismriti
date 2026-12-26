@@ -2,6 +2,11 @@
 
 All notable changes to Vismriti. Dates are in YYYY-MM-DD.
 
+## 1.2.2 — 2026-12-27
+
+- Hold the mouse over a button and a small note says exactly what it does.
+- Every word in the menu now starts with a capital letter.
+
 ## 1.2.1 — 2026-12-26
 
 - Fixed: on shared endings such as `nic.in` or `workers.dev`, erasing one site also erased every other site with that ending. Vismriti now uses the Public Suffix List to tell them apart.
