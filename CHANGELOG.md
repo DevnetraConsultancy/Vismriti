@@ -2,9 +2,9 @@
 
 All notable changes to Vismriti. Dates are in YYYY-MM-DD.
 
-## 1.2.2 — 2026-12-27
+## 1.2.3 — 2026-12-27
 
-- Hold the mouse over a button and a small note says exactly what it does.
+- Hold the mouse over a button and a small white tooltip says exactly what it does.
 - Every word in the menu now starts with a capital letter.
 
 ## 1.2.1 — 2026-12-26

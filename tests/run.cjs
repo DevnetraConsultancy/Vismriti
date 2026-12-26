@@ -108,23 +108,25 @@ test('Whole Site: clears sub-sites too, keeps the login', async () => {
 test('Every button says what it does on hover', async () => {
   const page = await visit('tips.test');
   const p = await popup(page);
-  const tip = (id) => p.locator(id).evaluate((b) => { const s = getComputedStyle(b, '::after'); return [s.visibility, s.content]; });
-  const says = async (id, text) => {
-    assert.equal((await tip(id))[0], 'hidden');
+  const tip = p.locator('#tip');
+  const says = async (id, name, text) => {
+    assert.equal(await tip.isVisible(), false);
     await p.locator(id).hover();
-    await p.waitForTimeout(600);
-    const [visibility, content] = await tip(id);
-    assert.equal(visibility, 'visible');
-    assert.match(content, text);
+    await tip.waitFor({ timeout: 3000 });
+    assert.equal(await tip.locator('b').innerText(), name);
+    assert.match(await tip.locator('span').innerText(), text);
+    const box = await tip.boundingBox();
+    const body = await p.locator('body').boundingBox();
+    assert.ok(box.x >= 0 && box.y >= 0 && box.x + box.width <= body.width && box.y + box.height <= body.height, 'the tooltip fits in the menu');
     await p.mouse.move(0, 0);
-    await p.waitForTimeout(200);
+    await tip.waitFor({ state: 'hidden' });
   };
-  await says('#cachePage', /This Address Only/);
-  await says('#cacheSite', /Whole Site/);
-  await says('#forget', /Cookies, Cache, Site Data, History And Download List/);
+  await says('#cachePage', 'This Page', /cache of this address/);
+  await says('#cacheSite', 'Whole Site', /cache of the whole site/);
+  await says('#forget', 'I Never Visited This Site', /cookies, cache, site data, history/);
   await p.locator('#forget').click();
-  await says('#no', /Nothing Is Deleted/);
-  await says('#yes', /Deletes Everything/);
+  await says('#no', 'Cancel', /without deleting/);
+  await says('#yes', 'Erase', /Delete everything/);
 });
 
 test('Cancel erases nothing', async () => {
