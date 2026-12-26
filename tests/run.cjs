@@ -105,30 +105,6 @@ test('Whole Site: clears sub-sites too, keeps the login', async () => {
   assert.match((await traces(page)).cookie, /login=yes/);
 });
 
-test('Every button says what it does on hover', async () => {
-  const page = await visit('tips.test');
-  const p = await popup(page);
-  const tip = p.locator('#tip');
-  const says = async (id, name, text) => {
-    assert.equal(await tip.isVisible(), false);
-    await p.locator(id).hover();
-    await tip.waitFor({ timeout: 3000 });
-    assert.equal(await tip.locator('b').innerText(), name);
-    assert.match(await tip.locator('span').innerText(), text);
-    const box = await tip.boundingBox();
-    const body = await p.locator('body').boundingBox();
-    assert.ok(box.x >= 0 && box.y >= 0 && box.x + box.width <= body.width && box.y + box.height <= body.height, 'the tooltip fits in the menu');
-    await p.mouse.move(0, 0);
-    await tip.waitFor({ state: 'hidden' });
-  };
-  await says('#cachePage', 'This Page', /cache of this address/);
-  await says('#cacheSite', 'Whole Site', /cache of the whole site/);
-  await says('#forget', 'I Never Visited This Site', /cookies, cache, site data, history/);
-  await p.locator('#forget').click();
-  await says('#no', 'Cancel', /without deleting/);
-  await says('#yes', 'Erase', /Delete everything/);
-});
-
 test('Cancel erases nothing', async () => {
   const page = await visit('keep.test');
   await leaveTraces(page);

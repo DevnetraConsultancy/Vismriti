@@ -79,7 +79,7 @@ No account, no tracking. All the work happens on your computer.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/showcase/tip.jpg" alt="The mouse over a button, and a note that says exactly what it deletes"><p align="center"><sub><b>Hover</b> · each button says what it does</sub></p></td>
+<td width="50%"><img src="docs/showcase/popup.jpg" alt="The menu with three buttons"><p align="center"><sub><b>Menu</b> · the site, and three buttons</sub></p></td>
 <td width="50%"><img src="docs/showcase/cache.jpg" alt="The menu after clearing a cache"><p align="center"><sub><b>Cache Cleared</b> · you stay signed in</sub></p></td>
 </tr>
 <tr>

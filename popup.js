@@ -5,7 +5,6 @@ const show = (id, on) => $(id).classList.toggle('hidden', !on);
 let tab;
 
 init();
-document.querySelectorAll('[aria-description]').forEach(addTip);
 
 async function init() {
   const { lastResult } = await chrome.storage.session.get('lastResult');
@@ -57,29 +56,4 @@ function setResult(text, isError = false, isDone = false) {
   $('done').style.display = isDone ? '' : 'none';
   r.classList.toggle('error', isError);
   show('result', true);
-}
-
-// Tooltip: shown after a short wait, under the mouse if there is room, otherwise above the button.
-function addTip(button) {
-  const tip = $('tip');
-  let timer;
-  const open = (x) => {
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      if (button.disabled || !button.offsetParent) return;
-      tip.firstChild.textContent = button.textContent.trim();
-      tip.lastChild.textContent = button.getAttribute('aria-description');
-      const b = button.getBoundingClientRect();
-      const { width, height } = tip.getBoundingClientRect();
-      const page = document.body.getBoundingClientRect();
-      const below = b.bottom + 5;
-      tip.style.left = `${Math.max(6, Math.min(x, page.width - width - 6))}px`;
-      tip.style.top = `${below + height + 4 <= page.height ? below : Math.max(4, b.top - height - 5)}px`;
-      tip.classList.add('on');
-    }, 500);
-  };
-  const close = () => { clearTimeout(timer); tip.classList.remove('on'); };
-  button.addEventListener('mouseenter', (e) => open(e.clientX));
-  button.addEventListener('focus', () => { if (button.matches(':focus-visible')) open(button.getBoundingClientRect().left); });
-  for (const end of ['mouseleave', 'blur', 'click']) button.addEventListener(end, close);
 }
