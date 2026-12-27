@@ -71,7 +71,7 @@ No account, no tracking. All the work happens on your computer.
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/columns-2.svg"><img src="docs/icons/light/columns-2.svg" width="20" height="20" align="absmiddle" alt=""></picture> Before and After
 
-<img src="docs/showcase/clean.jpg" alt="A demo shop before: Welcome back, Asha, cart 3. After: Welcome to Northwind, cart 0, Sign in" width="100%">
+<img src="docs/showcase/clean.jpg" alt="A demo shop before: Welcome back, Asha, cart 3. After: Welcome to Northwind, Sign In" width="100%">
 
 <p align="center"><sub>The same page of a demo shop, before and after <b>I Never Visited This Site</b></sub></p>
 
@@ -84,7 +84,7 @@ No account, no tracking. All the work happens on your computer.
 </tr>
 <tr>
 <td width="50%"><img src="docs/showcase/confirm.jpg" alt="A question before erasing, with Cancel and Erase"><p align="center"><sub><b>Asks first</b> · erasing cannot be undone</sub></p></td>
-<td width="50%"><img src="docs/showcase/done.jpg" alt="The result: 3 cookies and 3 history items erased"><p align="center"><sub><b>Tells you</b> · what was erased</sub></p></td>
+<td width="50%"><img src="docs/showcase/done.jpg" alt="The result: 3 cookies and 2 history items erased"><p align="center"><sub><b>Tells you</b> · what was erased</sub></p></td>
 </tr>
 </table>
 
