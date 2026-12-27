@@ -107,7 +107,7 @@ No account, no tracking. All the work happens on your computer.
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/download.svg"><img src="docs/icons/light/download.svg" width="20" height="20" align="absmiddle" alt=""></picture> Install
 
-1. Download **`Vismriti-v1.2.1.zip`** from the [latest release](https://github.com/DevnetraConsultancy/Vismriti/releases/latest) and unzip it.
+1. Download **`Vismriti-v1.2.5.zip`** from the [latest release](https://github.com/DevnetraConsultancy/Vismriti/releases/latest) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and choose the unzipped `Vismriti` folder, the one with `manifest.json` in it.
 4. Pin **Vi** to the toolbar, open any website and click it.
@@ -119,10 +119,10 @@ No account, no tracking. All the work happens on your computer.
 
 | File | SHA-256 |
 | --- | --- |
-| `Vismriti-v1.2.1.zip` | `68bc27e25a6b44b0dbcc6827a777cabcfe80f1086002d1281cefd4709c351d1b` |
+| `Vismriti-v1.2.5.zip` | `be09894a893afc0bc85878f174c675beb28be458100b239aaf3dc184cd66a4c5` |
 
 ```powershell
-Get-FileHash .\Vismriti-v1.2.1.zip
+Get-FileHash .\Vismriti-v1.2.5.zip
 ```
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/shield-check.svg"><img src="docs/icons/light/shield-check.svg" width="20" height="20" align="absmiddle" alt=""></picture> Privacy
